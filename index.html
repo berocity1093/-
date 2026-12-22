@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,29 +7,53 @@
 <meta name="theme-color" content="#f4f6f8">
 <title>食品ロス可視化サイト（試験用）</title>
 <style>
-*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;background:#f4f6f8;color:#333;margin:0;padding:18px 12px 32px;line-height:1.6}
-.container{max-width:750px;width:100%;margin:auto}h1{text-align:center;font-size:clamp(23px,5vw,30px);line-height:1.35;margin:4px 0 14px}
-.intro,.section{border-radius:10px;padding:17px;margin-bottom:18px}.intro{background:#eaf2fb;border:1px solid #d4e4f5;font-size:14px}.intro p{margin:0 0 9px}.intro p:last-child{margin:0}
-.section{background:white;box-shadow:0 2px 8px #0000000d}h2{font-size:19px;margin:0 0 12px;padding-bottom:9px;border-bottom:2px solid #e4e7eb}
-label{display:block;margin-top:15px;font-weight:bold;font-size:15px}input,select{display:block;width:100%;min-height:46px;padding:10px 12px;margin-top:6px;border:1px solid #c8ced6;border-radius:7px;background:white;color:#333;font-size:16px}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;background:#f4f6f8;color:#333;margin:0;padding:18px 12px 32px;line-height:1.6}
+.container{max-width:750px;width:100%;margin:auto}
+h1{text-align:center;font-size:clamp(23px,5vw,30px);line-height:1.35;margin:4px 0 14px}
+.intro,.section{border-radius:10px;padding:17px;margin-bottom:18px}
+.intro{background:#eaf2fb;border:1px solid #d4e4f5;font-size:14px}
+.intro p{margin:0 0 9px}
+.intro p:last-child{margin:0}
+.section{background:white;box-shadow:0 2px 8px #0000000d}
+h2{font-size:19px;margin:0 0 12px;padding-bottom:9px;border-bottom:2px solid #e4e7eb}
+label{display:block;margin-top:15px;font-weight:bold;font-size:15px}
+input,select{display:block;width:100%;min-height:46px;padding:10px 12px;margin-top:6px;border:1px solid #c8ced6;border-radius:7px;background:white;color:#333;font-size:16px}
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #2878c744;outline-offset:2px}
-.hint,small{color:#666;font-size:13px;font-weight:normal}.hint{margin:5px 0 0}
+.hint,small{color:#666;font-size:13px;font-weight:normal}
+.hint{margin:5px 0 0}
 button{border:0;border-radius:7px;min-height:46px;padding:11px 16px;margin-top:17px;cursor:pointer;font-size:16px;font-weight:bold;color:white;touch-action:manipulation}
-.purchase-button{background:#2878c7;width:100%}.disposal-button{background:#29966a;width:100%}.delete-button{background:#d9534f;font-size:14px;min-height:40px;padding:8px 12px}
-.food-card{border:1px solid #d9dee5;padding:14px;border-radius:8px;margin-top:12px;background:white;overflow-wrap:anywhere}.food-card p{margin:6px 0}
+.purchase-button{background:#2878c7;width:100%}
+.disposal-button{background:#29966a;width:100%}
+.delete-button{background:#d9534f;font-size:14px;min-height:40px;padding:8px 12px}
+.food-card{border:1px solid #d9dee5;padding:14px;border-radius:8px;margin-top:12px;background:white;overflow-wrap:anywhere}
+.food-card p{margin:6px 0}
 .status{display:inline-block;padding:3px 9px;border-radius:5px;font-size:12px;background:#e4f3e9;color:#247342;margin-bottom:7px}
-.result{background:#f1f6fb;padding:13px;border-radius:7px;margin-top:13px}.result h3{margin:0 0 8px;font-size:17px}.result p{margin:6px 0}
+.result{background:#f1f6fb;padding:13px;border-radius:7px;margin-top:13px}
+.result h3{margin:0 0 8px;font-size:17px}
+.result p{margin:6px 0}
 .advice{background:#fff8e7;border:1px solid #e3a52b;border-radius:8px;padding:13px;margin-top:13px;line-height:1.7}
-.additional-value{font-size:clamp(23px,6vw,28px);font-weight:800;color:#b96b00;text-align:center;margin:12px 0;overflow-wrap:anywhere}.advice-message{font-weight:bold;text-align:center}
-.empty{color:#777;font-size:14px}.message{margin-top:11px;color:#c0392b;font-size:14px}.message.success{color:#218653}
-.survey-section{text-align:center}.survey-section p{font-size:14px}.survey-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;margin-top:8px;background:#2878c7;color:white;border-radius:7px;text-decoration:none;font-weight:bold}
+.additional-value{font-size:clamp(23px,6vw,28px);font-weight:800;color:#b96b00;text-align:center;margin:12px 0;overflow-wrap:anywhere}
+.advice-message{font-weight:bold;text-align:center}
+.empty{color:#777;font-size:14px}
+.message{margin-top:11px;color:#c0392b;font-size:14px}
+.message.success{color:#218653}
+.survey-section{text-align:center}
+.survey-section p{font-size:14px}
+.survey-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;margin-top:8px;background:#2878c7;color:white;border-radius:7px;text-decoration:none;font-weight:bold}
 .footer-note{color:#666;font-size:12px;margin-top:14px}
-@media(max-width:480px){body{padding:14px 9px 25px}.section{padding:15px 13px;margin-bottom:14px}.intro{padding:14px}h2{font-size:18px}}
+@media(max-width:480px){
+body{padding:14px 9px 25px}
+.section{padding:15px 13px;margin-bottom:14px}
+.intro{padding:14px}
+h2{font-size:18px}
+}
 </style>
 </head>
 <body>
 <main class="container">
 <h1>食品ロス可視化サイト</h1>
+
 <section class="intro">
 <p><strong>このサイトについて</strong></p>
 <p>このサイトは、食品の購入量や廃棄量などを記録し、普段の消費状況を数値で確認するためのものです。</p>
@@ -39,63 +64,229 @@ button{border:0;border-radius:7px;min-height:46px;padding:11px 16px;margin-top:1
 
 <section class="section">
 <h2>① 食品の購入を記録</h2>
-<label for="foodName">商品名</label><input id="foodName" type="text" placeholder="例：牛乳" autocomplete="off">
-<label for="purchaseQuantity">購入量</label><input id="purchaseQuantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder="例：1000"><p class="hint">おおよその量を入力してください。</p>
-<label for="unit">単位</label><select id="unit"><option value="ml">ml</option><option value="g">g</option><option value="個">個</option><option value="本">本</option><option value="袋">袋</option><option value="その他">その他</option></select>
-<label for="purchaseDate">購入日</label><input id="purchaseDate" type="date"><p class="hint">正確な日付が分からない場合は、おおよその日付を選んでください。</p>
-<button class="purchase-button" type="button" onclick="registerPurchase()">購入を記録する</button><div id="purchaseMessage" class="message" role="status" aria-live="polite"></div>
+<label for="foodName">商品名</label>
+<input id="foodName" type="text" placeholder="例：牛乳" autocomplete="off">
+<label for="purchaseQuantity">購入量</label>
+<input id="purchaseQuantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder="例：1000">
+<p class="hint">おおよその量を入力してください。</p>
+<label for="unit">単位</label>
+<select id="unit">
+<option value="ml">ml</option><option value="g">g</option><option value="個">個</option><option value="本">本</option><option value="袋">袋</option><option value="その他">その他</option>
+</select>
+<label for="purchaseDate">購入日</label>
+<input id="purchaseDate" type="date">
+<p class="hint">正確な日付が分からない場合は、おおよその日付を選んでください。</p>
+<button class="purchase-button" type="button" onclick="registerPurchase()">購入を記録する</button>
+<div id="purchaseMessage" class="message" role="status" aria-live="polite"></div>
 </section>
 
 <section class="section">
 <h2>② 食品の廃棄を記録</h2>
-<label for="pendingFood">廃棄する食品</label><select id="pendingFood"><option value="">食品を選択してください</option></select>
-<label for="discardQuantity">廃棄量</label><input id="discardQuantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder="例：200"><p class="hint">おおよその量で構いません。</p>
-<label for="discardReason">廃棄理由</label><select id="discardReason"><option value="">理由を選択してください</option><option value="期限切れ">期限切れ</option><option value="購入量が多かった">購入量が多かった</option><option value="冷蔵庫などに保管したまま忘れていた">保管したまま忘れていた</option><option value="食べ切れなかった">食べ切れなかった</option><option value="その他">その他</option></select>
-<label for="discardDate">廃棄日</label><input id="discardDate" type="date"><p class="hint">実際に捨てた日のおおよその日付を選んでください。</p>
-<button class="disposal-button" type="button" onclick="registerDisposal()">廃棄を記録して計算する</button><div id="disposalMessage" class="message" role="status" aria-live="polite"></div>
+<label for="pendingFood">廃棄する食品</label>
+<select id="pendingFood"><option value="">食品を選択してください</option></select>
+<label for="discardQuantity">廃棄量</label>
+<input id="discardQuantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder="例：200">
+<p class="hint">おおよその量で構いません。</p>
+<label for="discardReason">廃棄理由</label>
+<select id="discardReason">
+<option value="">理由を選択してください</option>
+<option value="期限切れ">期限切れ</option>
+<option value="購入量が多かった">購入量が多かった</option>
+<option value="冷蔵庫などに保管したまま忘れていた">保管したまま忘れていた</option>
+<option value="食べ切れなかった">食べ切れなかった</option>
+<option value="その他">その他</option>
+</select>
+<label for="discardDate">廃棄日</label>
+<input id="discardDate" type="date">
+<p class="hint">実際に捨てた日のおおよその日付を選んでください。</p>
+<button class="disposal-button" type="button" onclick="registerDisposal()">廃棄を記録して計算する</button>
+<div id="disposalMessage" class="message" role="status" aria-live="polite"></div>
 </section>
 
-<section class="section"><h2>③ 廃棄待ちの食品</h2><div id="pendingList"></div></section>
-<section class="section"><h2>④ 記録・計算結果</h2><div id="historyList"></div></section>
+<section class="section">
+<h2>③ 廃棄待ちの食品</h2>
+<div id="pendingList"></div>
+</section>
+
+<section class="section">
+<h2>④ 記録・計算結果</h2>
+<div id="historyList"></div>
+</section>
+
+<section class="section">
+<h2>⑤ 実験記録</h2>
+<p class="hint">端末のシリアル番号を入力し、実験記録を保存してください。計算結果とこの欄が一緒に見える状態でスクリーンショットを撮影し、研究者に送信してください。</p>
+<label for="deviceSerial">端末のシリアル番号</label>
+<input id="deviceSerial" type="text" autocomplete="off" placeholder="端末の設定画面などで確認して入力">
+<button class="purchase-button" type="button" onclick="saveExperimentRecord()">実験記録を保存する</button>
+<div id="recordMessage" class="message" role="status" aria-live="polite"></div>
+<div class="result">
+<p><strong>ページを開いた日時：</strong><span id="pageOpenedAt">記録中</span></p>
+<p><strong>初回の計算結果表示日時：</strong><span id="firstResultAt">まだ計算されていません</span></p>
+<p><strong>入力したシリアル番号：</strong><span id="serialDisplay">未入力</span></p>
+</div>
+<p class="footer-note">※日時はこの端末のブラウザで記録されます。シリアル番号は入力内容を表示するもので、端末情報との自動照合は行いません。記録はこの端末のブラウザ内に保存され、研究者へ自動送信されません。</p>
+</section>
+
 <section class="section survey-section">
-<h2>⑤ アンケートへの回答</h2><p>サイトの利用が終わりましたら、以下のリンクからアンケートにご回答ください。</p>
+<h2>⑥ アンケートへの回答</h2>
+<p>サイトの利用が終わりましたら、以下のリンクからアンケートにご回答ください。</p>
 <a class="survey-link" href="https://docs.google.com/forms/d/e/1FAIpQLScxRyla6TqnxPSbVi4GuNNadUOqoPBv8GXI2CJoGzEF2hJ9VA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">アンケートに回答する</a>
 <p class="footer-note">入力した食品データは、この端末のブラウザ内に保存されます。研究者に自動送信されるものではありません。アンケートは別途Googleフォームから送信してください。</p>
 </section>
 </main>
+
 <script>
-const STORAGE_KEY="foodData_experiment"; // 通常版とは別の保存領域
+const STORAGE_KEY="foodData_experiment";
+const RECORD_KEY="foodExperimentRecord";
+
 let foodData=[];
-try{foodData=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];if(!Array.isArray(foodData))foodData=[]}catch(e){foodData=[]}
-function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function setDates(){document.getElementById("purchaseDate").value=today();document.getElementById("discardDate").value=today()}
-function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(foodData))}catch(e){alert("データを保存できませんでした。ブラウザの空き容量などを確認してください。")}}
-function msg(id,text,ok=false){const el=document.getElementById(id);el.textContent=text;el.className=ok?"message success":"message"}
+try{
+ foodData=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+ if(!Array.isArray(foodData))foodData=[];
+}catch(e){foodData=[]}
+
+let experimentRecord={
+ pageOpenedAt:new Date().toISOString(),
+ firstResultAt:"",
+ deviceSerial:""
+};
+
+try{
+ const savedRecord=JSON.parse(localStorage.getItem(RECORD_KEY));
+ if(savedRecord&&typeof savedRecord==="object"){
+  experimentRecord={...experimentRecord,...savedRecord};
+ }
+}catch(e){}
+
+if(!experimentRecord.pageOpenedAt){
+ experimentRecord.pageOpenedAt=new Date().toISOString();
+}
+
+function today(){
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function setDates(){
+ document.getElementById("purchaseDate").value=today();
+ document.getElementById("discardDate").value=today();
+}
+
+function saveData(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(foodData));
+ }catch(e){
+  alert("データを保存できませんでした。ブラウザの空き容量などを確認してください。");
+ }
+}
+
+function msg(id,text,ok=false){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ el.className=ok?"message success":"message";
+}
+
+function saveRecordData(){
+ try{
+  localStorage.setItem(RECORD_KEY,JSON.stringify(experimentRecord));
+ }catch(e){
+  msg("recordMessage","実験記録を保存できませんでした。");
+ }
+}
+
+function formatRecordTime(value){
+ if(!value)return "まだ計算されていません";
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return "記録なし";
+ return d.toLocaleString("ja-JP");
+}
+
+function displayExperimentRecord(){
+ document.getElementById("pageOpenedAt").textContent=formatRecordTime(experimentRecord.pageOpenedAt);
+ document.getElementById("firstResultAt").textContent=formatRecordTime(experimentRecord.firstResultAt);
+ document.getElementById("deviceSerial").value=experimentRecord.deviceSerial||"";
+ document.getElementById("serialDisplay").textContent=experimentRecord.deviceSerial||"未入力";
+}
+
+function saveExperimentRecord(){
+ experimentRecord.deviceSerial=document.getElementById("deviceSerial").value.trim();
+ saveRecordData();
+ document.getElementById("serialDisplay").textContent=experimentRecord.deviceSerial||"未入力";
+ msg("recordMessage","実験記録を保存しました。",true);
+}
+
 function registerPurchase(){
- const name=document.getElementById("foodName").value.trim(),quantity=Number(document.getElementById("purchaseQuantity").value),unit=document.getElementById("unit").value,date=document.getElementById("purchaseDate").value;
+ const name=document.getElementById("foodName").value.trim();
+ const quantity=Number(document.getElementById("purchaseQuantity").value);
+ const unit=document.getElementById("unit").value;
+ const date=document.getElementById("purchaseDate").value;
  msg("purchaseMessage","");
- if(!name||!Number.isFinite(quantity)||quantity<=0||!date){msg("purchaseMessage","商品名・購入量・購入日を入力してください。");return}
- if(date>today()){msg("purchaseMessage","購入日に未来の日付は指定できません。");return}
- foodData.push({id:Date.now()+Math.random(),name,purchaseQuantity:quantity,unit,purchaseDate:date,status:"pending",discardQuantity:null,discardDate:null,discardReason:""});
- saveData();document.getElementById("foodName").value="";document.getElementById("purchaseQuantity").value="";
- msg("purchaseMessage","購入情報を記録しました。",true);displayAll()
+ if(!name||!Number.isFinite(quantity)||quantity<=0||!date){
+  msg("purchaseMessage","商品名・購入量・購入日を入力してください。");return;
+ }
+ if(date>today()){
+  msg("purchaseMessage","購入日に未来の日付は指定できません。");return;
+ }
+ foodData.push({
+  id:Date.now()+Math.random(),
+  name,purchaseQuantity:quantity,unit,purchaseDate:date,
+  status:"pending",discardQuantity:null,discardDate:null,discardReason:""
+ });
+ saveData();
+ document.getElementById("foodName").value="";
+ document.getElementById("purchaseQuantity").value="";
+ msg("purchaseMessage","購入情報を記録しました。",true);
+ displayAll();
 }
+
 function registerDisposal(){
- const id=Number(document.getElementById("pendingFood").value),qty=Number(document.getElementById("discardQuantity").value),reason=document.getElementById("discardReason").value,date=document.getElementById("discardDate").value,food=foodData.find(x=>x.id===id);
+ const id=Number(document.getElementById("pendingFood").value);
+ const qty=Number(document.getElementById("discardQuantity").value);
+ const reason=document.getElementById("discardReason").value;
+ const date=document.getElementById("discardDate").value;
+ const food=foodData.find(x=>x.id===id);
  msg("disposalMessage","");
- if(!food){msg("disposalMessage","廃棄する食品を選択してください。");return}
- if(!Number.isFinite(qty)||qty<=0){msg("disposalMessage","正しい廃棄量を入力してください。");return}
- if(qty>food.purchaseQuantity){msg("disposalMessage","廃棄量が購入量を超えています。概算値を確認してください。");return}
- if(!reason){msg("disposalMessage","廃棄理由を選択してください。");return}
- if(!date){msg("disposalMessage","廃棄日を入力してください。");return}
- const start=new Date(food.purchaseDate+"T00:00:00"),end=new Date(date+"T00:00:00"),days=Math.round((end-start)/86400000);
- if(days<=0){msg("disposalMessage","廃棄日は購入日より後の日付にしてください。");return}
- food.discardQuantity=qty;food.discardDate=date;food.discardReason=reason;food.status="completed";
- food.actualQuantity=food.purchaseQuantity-qty;food.usageDays=days;food.dailyActual=food.actualQuantity/days;food.dailyRequired=food.purchaseQuantity/days;food.additional=food.dailyRequired-food.dailyActual;food.wasteRate=qty/food.purchaseQuantity*100;
- saveData();document.getElementById("discardQuantity").value="";document.getElementById("discardReason").value="";
- msg("disposalMessage","廃棄情報を記録し、計算しました。",true);displayAll()
+ if(!food){msg("disposalMessage","廃棄する食品を選択してください。");return;}
+ if(!Number.isFinite(qty)||qty<=0){msg("disposalMessage","正しい廃棄量を入力してください。");return;}
+ if(qty>food.purchaseQuantity){msg("disposalMessage","廃棄量が購入量を超えています。概算値を確認してください。");return;}
+ if(!reason){msg("disposalMessage","廃棄理由を選択してください。");return;}
+ if(!date){msg("disposalMessage","廃棄日を入力してください。");return;}
+ const start=new Date(food.purchaseDate+"T00:00:00");
+ const end=new Date(date+"T00:00:00");
+ const days=Math.round((end-start)/86400000);
+ if(days<=0){msg("disposalMessage","廃棄日は購入日より後の日付にしてください。");return;}
+
+ if(!experimentRecord.firstResultAt){
+  experimentRecord.firstResultAt=new Date().toISOString();
+  saveRecordData();
+  displayExperimentRecord();
+ }
+
+ food.discardQuantity=qty;
+ food.discardDate=date;
+ food.discardReason=reason;
+ food.status="completed";
+ food.actualQuantity=food.purchaseQuantity-qty;
+ food.usageDays=days;
+ food.dailyActual=food.actualQuantity/days;
+ food.dailyRequired=food.purchaseQuantity/days;
+ food.additional=food.dailyRequired-food.dailyActual;
+ food.wasteRate=qty/food.purchaseQuantity*100;
+
+ saveData();
+ document.getElementById("discardQuantity").value="";
+ document.getElementById("discardReason").value="";
+ msg("disposalMessage","廃棄情報を記録し、計算しました。",true);
+ displayAll();
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
 function createAdvice(f){
  let advice="";
  if(f.discardReason==="購入量が多かった")advice="次回は購入量を見直し、使い切れる量を購入することを検討しましょう。";
@@ -103,29 +294,108 @@ function createAdvice(f){
  else if(f.discardReason==="冷蔵庫などに保管したまま忘れていた")advice="購入した食品を定期的に確認し、期限が近いものから使うことを意識しましょう。";
  else if(f.discardReason==="食べ切れなかった")advice="次回は食べ切れる量を意識して購入し、調理する量も見直しましょう。";
  else advice="今回の廃棄理由を振り返り、購入量や消費方法を見直してみましょう。";
- return `<div class="advice"><p style="margin-top:0;font-weight:bold">1日あたりの実使用追加分（計算上の目安）</p><div class="additional-value">＋${f.additional.toFixed(1)}${esc(f.unit)} / 日</div><p class="advice-message">今回の期間内に購入した食品を使い切るには、計算上、1日あたり約${f.additional.toFixed(1)}${esc(f.unit)}多く使う必要があった目安です。</p><p>${advice}</p><small>※入力された概算値に基づく参考値です。実際の消費量や適切な購入量は、食品や生活状況に応じて異なります。</small></div>`
+ return `<div class="advice"><p style="margin-top:0;font-weight:bold">1日あたりの実使用追加分（計算上の目安）</p><div class="additional-value">＋${f.additional.toFixed(1)}${esc(f.unit)} / 日</div><p class="advice-message">今回の期間内に購入した食品を使い切るには、計算上、1日あたり約${f.additional.toFixed(1)}${esc(f.unit)}多く使う必要があった目安です。</p><p>${advice}</p><small>※入力された概算値に基づく参考値です。実際の消費量や適切な購入量は、食品や生活状況に応じて異なります。</small></div>`;
 }
+
 function displayPending(){
- const list=document.getElementById("pendingList"),sel=document.getElementById("pendingFood");list.innerHTML="";sel.innerHTML='<option value="">食品を選択してください</option>';
+ const list=document.getElementById("pendingList");
+ const sel=document.getElementById("pendingFood");
+ list.innerHTML="";
+ sel.innerHTML='<option value="">食品を選択してください</option>';
  const pending=foodData.filter(f=>f.status==="pending");
  if(!pending.length)list.innerHTML='<p class="empty">現在、廃棄待ちの食品はありません。</p>';
- pending.forEach(f=>{const op=document.createElement("option");op.value=f.id;op.textContent=`${f.name}（${f.purchaseQuantity}${f.unit}）`;sel.appendChild(op);
- const card=document.createElement("div");card.className="food-card";const n=document.createElement("strong");n.textContent=f.name;const q=document.createElement("p");q.textContent=`購入量：${f.purchaseQuantity}${f.unit}`;const d=document.createElement("p");d.textContent=`購入日：${f.purchaseDate}`;card.append(n,q,d);list.appendChild(card)})
+ pending.forEach(f=>{
+  const op=document.createElement("option");
+  op.value=f.id;
+  op.textContent=`${f.name}（${f.purchaseQuantity}${f.unit}）`;
+  sel.appendChild(op);
+  const card=document.createElement("div");
+  card.className="food-card";
+  const n=document.createElement("strong");
+  n.textContent=f.name;
+  const q=document.createElement("p");
+  q.textContent=`購入量：${f.purchaseQuantity}${f.unit}`;
+  const d=document.createElement("p");
+  d.textContent=`購入日：${f.purchaseDate}`;
+  card.append(n,q,d);
+  list.appendChild(card);
+ });
 }
+
 function displayHistory(){
- const list=document.getElementById("historyList");list.innerHTML="";const completed=foodData.filter(f=>f.status==="completed").slice().reverse();
- if(!completed.length){list.innerHTML='<p class="empty">まだ廃棄記録はありません。</p>';return}
+ const list=document.getElementById("historyList");
+ list.innerHTML="";
+ const completed=foodData.filter(f=>f.status==="completed").slice().reverse();
+ if(!completed.length){
+  list.innerHTML='<p class="empty">まだ廃棄記録はありません。</p>';
+  return;
+ }
  completed.forEach(f=>{
- const card=document.createElement("div");card.className="food-card";const badge=document.createElement("span");badge.className="status";badge.textContent="記録完了";const title=document.createElement("h3");title.textContent=f.name;card.append(badge,title);
- [`購入量：${f.purchaseQuantity}${f.unit}`,`購入日：${f.purchaseDate}`,`廃棄量：${f.discardQuantity}${f.unit}`,`廃棄日：${f.discardDate}`,`廃棄理由：${f.discardReason}`].forEach(t=>{const p=document.createElement("p");p.textContent=t;card.appendChild(p)});
- const result=document.createElement("div");result.className="result";const h=document.createElement("h3");h.textContent="計算結果";result.appendChild(h);
- [`使用期間：約${f.usageDays}日`,`実使用量：約${f.actualQuantity}${f.unit}`,`1日あたりの実使用量：約${f.dailyActual.toFixed(1)}${f.unit}`,`必要な1日あたりの消費量：約${f.dailyRequired.toFixed(1)}${f.unit}`,`1日あたりの実使用追加分：約${f.additional.toFixed(1)}${f.unit}`,`購入量に対する廃棄割合：約${f.wasteRate.toFixed(1)}%`].forEach(t=>{const p=document.createElement("p");p.textContent=t;result.appendChild(p)});
- const advice=document.createElement("div");advice.innerHTML=createAdvice(f);result.appendChild(advice);const del=document.createElement("button");del.className="delete-button";del.type="button";del.textContent="この記録を削除";del.onclick=()=>deleteFood(f.id);card.append(result,del);list.appendChild(card)
- })
+  const card=document.createElement("div");
+  card.className="food-card";
+  const badge=document.createElement("span");
+  badge.className="status";
+  badge.textContent="記録完了";
+  const title=document.createElement("h3");
+  title.textContent=f.name;
+  card.append(badge,title);
+  [
+   `購入量：${f.purchaseQuantity}${f.unit}`,
+   `購入日：${f.purchaseDate}`,
+   `廃棄量：${f.discardQuantity}${f.unit}`,
+   `廃棄日：${f.discardDate}`,
+   `廃棄理由：${f.discardReason}`
+  ].forEach(t=>{
+   const p=document.createElement("p");
+   p.textContent=t;
+   card.appendChild(p);
+  });
+  const result=document.createElement("div");
+  result.className="result";
+  const h=document.createElement("h3");
+  h.textContent="計算結果";
+  result.appendChild(h);
+  [
+   `使用期間：約${f.usageDays}日`,
+   `実使用量：約${f.actualQuantity}${f.unit}`,
+   `1日あたりの実使用量：約${f.dailyActual.toFixed(1)}${f.unit}`,
+   `必要な1日あたりの消費量：約${f.dailyRequired.toFixed(1)}${f.unit}`,
+   `1日あたりの実使用追加分：約${f.additional.toFixed(1)}${f.unit}`,
+   `購入量に対する廃棄割合：約${f.wasteRate.toFixed(1)}%`
+  ].forEach(t=>{
+   const p=document.createElement("p");
+   p.textContent=t;
+   result.appendChild(p);
+  });
+  const advice=document.createElement("div");
+  advice.innerHTML=createAdvice(f);
+  result.appendChild(advice);
+  const del=document.createElement("button");
+  del.className="delete-button";
+  del.type="button";
+  del.textContent="この記録を削除";
+  del.onclick=()=>deleteFood(f.id);
+  card.append(result,del);
+  list.appendChild(card);
+ });
 }
-function deleteFood(id){if(!confirm("この記録を削除しますか？"))return;foodData=foodData.filter(f=>f.id!==id);saveData();displayAll()}
-function displayAll(){displayPending();displayHistory()}
-setDates();displayAll();
+
+function deleteFood(id){
+ if(!confirm("この記録を削除しますか？"))return;
+ foodData=foodData.filter(f=>f.id!==id);
+ saveData();
+ displayAll();
+}
+
+function displayAll(){
+ displayPending();
+ displayHistory();
+}
+
+saveRecordData();
+setDates();
+displayAll();
+displayExperimentRecord();
 </script>
 </body>
 </html>
